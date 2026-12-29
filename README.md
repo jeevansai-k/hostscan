@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://jeevansai-k.github.io/hostscan/"><b>Website</b></a> &nbsp;·&nbsp;
-  <a href="https://jeevansai-k.github.io/hostscan/#film">Film, 40 seconds</a> &nbsp;·&nbsp;
+  <a href="#the-film">Film, 40 seconds</a> &nbsp;·&nbsp;
   <a href="#let-the-cat-in">Let the cat in</a> &nbsp;·&nbsp;
   <a href="#a-box-in-a-box">How it is built</a> &nbsp;·&nbsp;
   <a href="docs">Measurements</a>
@@ -13,6 +13,12 @@
 People call a computer a box. Cats inspect boxes. **hostscan** goes through the packages, the kernel and the settings of your Linux system, tells you which known vulnerabilities matter first, and says plainly what it could not check.
 
 It reads. It never changes anything. The scan needs no network and no root.
+
+## The film
+
+<a href="https://jeevansai-k.github.io/hostscan/#film"><img src="design/readme/film.webp" width="100%" alt="The launch film, 40 seconds. Something is hiding in your Linux box: a cat, the inspector. The app gives every package a dot, shows first what attackers already use, finds the fix and explains unsafe settings. Not checked does not mean safe. Every box needs a cat."></a>
+
+GitHub plays it without sound. It is better with the double bass and the finger snaps: [watch it on the website](https://jeevansai-k.github.io/hostscan/#film), or [open the video](https://jeevansai-k.github.io/hostscan/media/film.mp4).
 
 ## Every package gets a dot
 
