@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'" />
+    <title>hostscan: every box needs a cat</title>
+    <meta name="description" content="hostscan looks through your Linux system for known vulnerabilities and unsafe settings, offline, and says plainly what it could not check." />
+    <meta name="theme-color" content="#121214" />
+    <link rel="canonical" href="https://jeevansai-k.github.io/hostscan/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jeevansai-k.github.io/hostscan/" />
+    <meta property="og:title" content="Something is hiding in your Linux box." />
+    <meta property="og:description" content="Relax. That’s the inspector. hostscan finds known vulnerabilities and unsafe settings, offline." />
+    <meta property="og:image" content="https://jeevansai-k.github.io/hostscan/img/og.png" />
+    <meta property="og:image:alt" content="A black cat looking out of a cardboard box, next to the name hostscan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/Geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+
+    <header class="bar" id="top">
+      <a class="brand" href="#top" aria-label="hostscan, back to the top"><img src="img/icon-mark.svg" width="34" height="34" alt="" /><span>hostscan</span></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Main">
+        <a href="#dots">The dots</a>
+        <a href="#inspect">What it finds</a>
+        <a href="#sandbox">How it is built</a>
+        <a href="#film">Film</a>
+        <a href="#questions">Questions</a>
+        <a class="github" href="https://github.com/jeevansai-k/hostscan">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero night" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-text">
+            <h1 id="hero-title">Something is hiding <span class="peep" aria-hidden="true"></span> in your Linux box.</h1>
+            <p class="lead"><strong>Relax. That’s the inspector.</strong> hostscan looks through your packages and settings, finds known vulnerabilities, and says plainly what it could not check.</p>
+            <a class="button" href="#get">Get hostscan</a>
+          </div>
+          <button class="cat hero-cat" type="button" data-fur="paper" data-box="card" data-ground="night" aria-label="Boop the cat"><img src="img/cat-night.svg" width="512" height="600" alt="" /></button>
+        </div>
+      </section>
+
+      <section class="dots night" id="dots" aria-labelledby="dots-title">
+        <div class="wrap">
+          <div class="dots-head">
+            <h2 id="dots-title">Every package gets&nbsp;a&nbsp;dot.</h2>
+            <p class="readout" id="readout" aria-live="polite"><strong>Point at a colour, or tap it.</strong> Its dots jump, and this line tells you what they stand for.</p>
+          </div>
+          <div class="field"><canvas id="field" role="img" aria-label="495 dots, one for each installed package of the demo system: 8 act now, 50 high, 164 planned, 43 low, 230 nothing known"></canvas><noscript><img src="img/dots.svg" width="1200" height="452" alt="495 dots in five colours, one for each installed package" /></noscript></div>
+          <ul class="key" id="key">
+            <li><button type="button" data-group="0"><i class="c0"></i><b>8</b> act now</button></li>
+            <li><button type="button" data-group="1"><i class="c1"></i><b>50</b> high</button></li>
+            <li><button type="button" data-group="2"><i class="c2"></i><b>164</b> planned</button></li>
+            <li><button type="button" data-group="3"><i class="c3"></i><b>43</b> low</button></li>
+            <li><button type="button" data-group="4"><i class="c4"></i><b>230</b> nothing known</button></li>
+          </ul>
+          <p class="note">A real result: Ubuntu 24.04 as first released, 495 packages, no updates installed. In the app there is a sixth group, violet rings, for packages that could not be checked. This system has none.</p>
+        </div>
+      </section>
+
+      <div class="stack" id="inspect">
+        <section class="panel paper" aria-labelledby="p1">
+          <div class="wrap panel-grid">
+            <div class="panel-text">
+              <h2 id="p1">What attackers already use comes first.</h2>
+              <p>A long list helps nobody. hostscan starts with the flaws on CISA’s list of exploited vulnerabilities, then those that are likely to be attacked within 30 days (EPSS), or severe and reachable from other machines. How bad a flaw sounds comes after that.</p>
+            </div>
+            <figure class="screen"><img src="img/list.webp" width="1600" height="851" loading="lazy" alt="The list of vulnerabilities in the app. php8.3, brotli, git and sudo are marked “Act now”, nginx and openssl “High”. All have an update available." /></figure>
+          </div>
+        </section>
+        <section class="panel card" aria-labelledby="p2">
+          <div class="wrap panel-grid flip">
+            <div class="panel-text">
+              <h2 id="p2">It finds the fix. You run it.</h2>
+              <p>Each package says which update helps, and how much. The command is there to copy. hostscan never changes your system by itself, so looking is always safe.</p>
+            </div>
+            <figure class="screen"><img src="img/fix.webp" width="1500" height="1014" loading="lazy" alt="Details of the package sudo: an update is available, it fixes 9 of 9 vulnerabilities, with a button to copy the update command." /></figure>
+          </div>
+        </section>
+        <section class="panel paper" aria-labelledby="p3">
+          <div class="wrap panel-grid">
+            <div class="panel-text">
+              <h2 id="p3">Unsafe settings, explained.</h2>
+              <p>25 checks for SSH, sudo, the kernel, the network and file permissions. Each one says what it found, why it matters, and what to do about it, in words you can read without a manual.</p>
+            </div>
+            <figure class="screen"><img src="img/settings.webp" width="1600" height="870" loading="lazy" alt="The settings page: three settings to change. The first says that SSH lets root log in with a password, why it matters, and which line to set." /></figure>
+          </div>
+        </section>
+      </div>
+
+      <section class="honest night" aria-labelledby="honest-title">
+        <div class="wrap honest-grid">
+          <div>
+            <h2 id="honest-title">Not checked does not mean&nbsp;safe.</h2>
+            <p class="lead">It means that hostscan cannot tell. So it makes a list, instead of keeping quiet about it.</p>
+            <div class="eyes" aria-hidden="true"></div>
+          </div>
+          <ul class="owns">
+            <li><b>Software from other vendors</b> for which there is no security data, such as a browser from its own repository</li>
+            <li><b>Checks that need administrator rights,</b> such as who may use sudo without a password</li>
+            <li><b>Security data older than a week,</b> because new flaws become known every day</li>
+            <li><b>Releases that no longer get updates.</b> Their advisories go quiet, which looks like good news</li>
+            <li><b>Kernels it cannot compare,</b> instead of a wrong match with another vendor’s kernel</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="sandbox paper" id="sandbox" aria-labelledby="sandbox-title">
+        <div class="wrap">
+          <div class="sandbox-head">
+            <h2 id="sandbox-title">The scanner lives in a box,&nbsp;too.</h2>
+            <p>A security tool reads files that an attacker may have written. So the part that reads them gets nothing it could do harm with.</p>
+          </div>
+          <div class="boxes">
+            <div class="box-outer">
+              <h3><code>hostscan</code></h3>
+              <p>Opens the few files it needs, and never looks inside them. It holds no network code at all. A test proves that with every change.</p>
+              <div class="box-inner">
+                <div class="cat small-cat" data-fur="ink" data-box="deep" data-ground="card" aria-hidden="true"></div>
+                <div>
+                  <h3>The worker</h3>
+                  <p>Reads everything, may do nothing:</p>
+                  <ul>
+                    <li>has given up root</li>
+                    <li>sees a fixed list of files</li>
+                    <li>cannot open a connection</li>
+                    <li>cannot start a program</li>
+                    <li>cannot write a file</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="box-net">
+              <svg class="cable" viewBox="0 0 120 40" aria-hidden="true"><path d="M0 20C30 20 30 6 60 6S90 34 120 34" /></svg>
+              <h3><code>hostscan-db</code></h3>
+              <p>The only part with a network cable. It downloads public security data and sends nothing about you. After the first time, it fetches only what changed.</p>
+            </div>
+          </div>
+          <p class="note ink">Landlock and seccomp hold the lid shut. Restricting files needs Linux 5.13 or later. On older kernels hostscan warns you, or refuses if you ask it to.</p>
+        </div>
+      </section>
+
+      <section class="terminal night" aria-labelledby="terminal-title">
+        <div class="wrap terminal-grid">
+          <div>
+            <h2 id="terminal-title">No window? No&nbsp;problem.</h2>
+            <p class="lead">The same checks run in a terminal, on a server, or from a daily timer. Reports come as a table or as JSON, a package list as CycloneDX, and the exit status tells your scripts what happened.</p>
+          </div>
+          <div class="shell" role="group" aria-label="Output of hostscan scan on the demo system">
+            <pre tabindex="0"><code><span class="prompt">$</span> hostscan scan
+System    Ubuntu 24.04 LTS
+Database  Ubuntu, checked today
+Assessed  495 of 495 packages
+
+<span class="r">ACT NOW: known to be exploited</span>
+  CVE-2025-32463  sudo  update to 1.9.15p5-3ubuntu5.24.04.1
+  CVE-2025-48384  git   update to 1:2.43.0-1ubuntu7.3
+
+<span class="a">HIGH PRIORITY: likely to be exploited, or severe
+and reachable from outside</span>
+  CVE-2024-6387   openssh  update to 1:9.6p1-3ubuntu13.3
+  CVE-2024-2961   glibc    update to 2.39-0ubuntu8.1</code></pre>
+            <p class="note">Shortened. The same demo system as above.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="film paper" id="film" aria-labelledby="film-title">
+        <div class="wrap film-grid">
+          <div>
+            <h2 id="film-title">The whole story, in 40&nbsp;seconds.</h2>
+            <p>With double bass, finger snaps and a cat. There is no speech: the words are on the screen.</p>
+          </div>
+          <video controls playsinline preload="none" poster="img/film.webp" width="1920" height="1080" aria-label="Launch film of hostscan, 40 seconds, with music">
+            <source src="media/film.mp4" type="video/mp4" />
+            <a href="media/film.mp4">Download the film</a>
+          </video>
+        </div>
+      </section>
+
+      <section class="get card" id="get" aria-labelledby="get-title">
+        <div class="wrap">
+          <h2 id="get-title">Get the cat into your&nbsp;box.</h2>
+          <div class="label">
+            <div class="label-side">
+              <dl>
+                <div><dt>From</dt><dd><a href="https://github.com/jeevansai-k/hostscan">github.com/jeevansai-k/hostscan</a></dd></div>
+                <div><dt>To</dt><dd id="to">Your Linux computer</dd></div>
+                <div><dt>Contents</dt><dd>1 app, 2 command-line programs, 1 inspector</dd></div>
+                <div><dt>Needs</dt><dd>Rust 1.100 or later. About 1&nbsp;GB for the first download of Ubuntu’s data, 100&nbsp;MB for Debian</dd></div>
+              </dl>
+              <svg class="up" viewBox="0 0 120 70" role="img" aria-label="This side up"><path d="M28 58V22M28 22L16 34M28 22L40 34M92 58V22M92 22L80 34M92 22L104 34M8 66H112" /></svg>
+            </div>
+            <div class="label-main">
+              <div class="copy-head"><span>Build it from source</span><button type="button" class="copy" data-copy="#build">Copy</button></div>
+              <pre tabindex="0"><code id="build">git clone https://github.com/jeevansai-k/hostscan.git
+cd hostscan
+cargo build --release
+target/release/hostscan-db update
+target/release/hostscan-gui</code></pre>
+              <p>There is no finished download yet. The scripts in <code>packaging</code> make a <code>.deb</code> and an AppImage of the app, and a <code>.deb</code>, <code>.rpm</code> and <code>.apk</code> of the command-line programs.</p>
+            </div>
+          </div>
+          <div class="systems">
+            <h3>Boxes it knows</h3>
+            <table>
+              <tbody>
+                <tr><th scope="row">Debian, Ubuntu, Pop!_OS</th><td>all releases that still get updates</td></tr>
+                <tr><th scope="row">RHEL, Rocky Linux, AlmaLinux</th><td>9 and 10</td></tr>
+                <tr><th scope="row">Alpine</th><td>all releases that still get updates</td></tr>
+                <tr><th scope="row">Mint, KDE neon, Zorin, elementary</th><td>recognised, not tested</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="questions paper" id="questions" aria-labelledby="q-title">
+        <div class="wrap questions-grid">
+          <h2 id="q-title">Questions people ask a&nbsp;cat.</h2>
+          <div>
+            <details>
+              <summary>Does it send my package list anywhere?</summary>
+              <p>No. The scan happens on your computer, by a program without network code. Only <code>hostscan-db</code> goes online, to download public security data.</p>
+            </details>
+            <details>
+              <summary>Does it need root?</summary>
+              <p>No. With administrator rights it can say more: which programs accept connections, which need a restart after an update, and who can use sudo without a password. Reading the files still happens without privileges.</p>
+            </details>
+            <details>
+              <summary>Will it fix things for me?</summary>
+              <p>No, on purpose. It shows the command, and you run it. A tool that only reads is a tool you can trust with a look around.</p>
+            </details>
+            <details>
+              <summary>How does it compare with Vuls and Grype?</summary>
+              <p>On ordinary Debian and Ubuntu systems, Vuls finds practically the same vulnerabilities. hostscan also works on Pop!_OS, looks at settings and open ports, tells you what it could not assess, and its data takes 133&nbsp;MB where the database of Vuls takes 17&nbsp;GB. <a href="https://github.com/jeevansai-k/hostscan/blob/main/docs/gate.md">All measurements</a>, including one it missed.</p>
+            </details>
+            <details>
+              <summary>Can it scan containers or my Python packages?</summary>
+              <p>No. It inspects a whole Linux system and what its package manager installed. For container images and language packages, Grype and OSV-Scanner are good.</p>
+            </details>
+            <details>
+              <summary>Under which licence is it?</summary>
+              <p>None has been chosen yet. You can read the code. Until there is a licence, please ask before you use parts of it elsewhere.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot night">
+      <div class="wrap foot-grid">
+        <div class="cat foot-cat" data-fur="paper" data-box="card" data-ground="night" data-asleep aria-hidden="true"></div>
+        <p class="last">Every box needs a cat.</p>
+        <ul>
+          <li><a href="https://github.com/jeevansai-k/hostscan">Code on GitHub</a></li>
+          <li><a href="https://github.com/jeevansai-k/hostscan/tree/main/docs">What was built and measured</a></li>
+          <li><a href="https://github.com/jeevansai-k/hostscan/blob/main/docs/stress-test.md">Stress and security test</a></li>
+        </ul>
+        <p class="note">This page sets no cookies, counts nobody and loads nothing from other servers. The typeface is Geist, under the SIL Open Font License.</p>
+      </div>
+    </footer>
+  </body>
+</html>
