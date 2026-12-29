@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=hostscan
+GenericName=Vulnerability Scanner
+Comment=Find known vulnerabilities and unsafe settings on this computer
+Exec=hostscan-gui
+Icon=hostscan
+Terminal=false
+Categories=System;Security;
+Keywords=security;vulnerability;CVE;update;audit;
+StartupWMClass=hostscan

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD polkit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/software/polkit/policyconfig-1.dtd">
+<!-- Lets the desktop app run one check with administrator rights. The password
+     is asked for each time: "auth_admin_keep" would let any other program of
+     the user do the same for a few minutes. The rule is for "desktop-check"
+     only, which cannot write files or read others than those of a check. -->
+<policyconfig>
+  <action id="hostscan.check">
+    <description>Check the whole computer</description>
+    <message>Enter your password to let hostscan check the whole computer. It only reads.</message>
+    <icon_name>hostscan</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/hostscan</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">desktop-check</annotate>
+  </action>
+</policyconfig>

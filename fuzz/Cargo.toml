@@ -1,0 +1,98 @@
+[package]
+name = "hs-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+hs-audit = { path = "../crates/hs-audit" }
+hs-feeds = { path = "../crates/hs-feeds" }
+hs-fsroot = { path = "../crates/hs-fsroot" }
+hs-inventory = { path = "../crates/hs-inventory" }
+hs-kernel = { path = "../crates/hs-kernel" }
+hs-policy = { path = "../crates/hs-policy" }
+hs-types = { path = "../crates/hs-types" }
+hs-vercmp = { path = "../crates/hs-vercmp" }
+libfuzzer-sys = "0.4"
+
+[[bin]]
+name = "versions"
+path = "fuzz_targets/versions.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dpkg_status"
+path = "fuzz_targets/dpkg_status.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "os_release"
+path = "fuzz_targets/os_release.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "osv_record"
+path = "fuzz_targets/osv_record.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "audit_files"
+path = "fuzz_targets/audit_files.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "policy_files"
+path = "fuzz_targets/policy_files.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "rpm_header"
+path = "fuzz_targets/rpm_header.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "rpm_wal"
+path = "fuzz_targets/rpm_wal.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "apk_installed"
+path = "fuzz_targets/apk_installed.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "vex_record"
+path = "fuzz_targets/vex_record.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "kernel_files"
+path = "fuzz_targets/kernel_files.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]

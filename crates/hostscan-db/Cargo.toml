@@ -1,0 +1,17 @@
+[package]
+name = "hostscan-db"
+description = "Downloads and updates the hostscan advisory database."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap.workspace = true
+hs-feeds.workspace = true
+hs-inventory.workspace = true
+hs-vulndb.workspace = true
+rustix.workspace = true
+
+[lints]
+workspace = true

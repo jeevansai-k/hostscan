@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *" # New advisories appear without a code change.
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_VERSION: "1.100.0"
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal --component clippy,rustfmt
+          rustup default "$RUST_VERSION"
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      # Includes the comparison with the runner's own dpkg.
+      - run: cargo test --locked --workspace -- --include-ignored
+
+  version-order:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+      # Compares our version ordering with the real rpm and apk, in containers.
+      - run: ci/test-version-order.sh
+
+  static-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Only proves that it builds and starts. Nothing is published.
+      - run: packaging/build-static.sh
+      - run: target/static/hostscan --version && target/static/hostscan-db --version
+      # The desktop app needs a kernel.db to package. An empty file will do here.
+      - run: touch target/static/kernel.db && packaging/build-desktop.sh
+
+  dependencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+      - run: cargo install --locked cargo-deny@0.22.3
+      - run: cargo deny --locked check
+      # No licence check here: the fuzz crate is never shipped.
+      - run: cargo deny --locked --manifest-path fuzz/Cargo.toml --config deny.toml check advisories bans sources
+      - run: ci/test-bans.sh
+      - run: ci/test-no-network.sh
+
+  fuzz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+      - run: cargo install --locked cargo-fuzz@0.13.2
+      # Our crates forbid unsafe code, so the address sanitizer, which needs
+      # nightly Rust, would add little.
+      - run: |
+          for target in $(cargo fuzz list); do
+            cargo fuzz run --sanitizer none "$target" -- -max_total_time=60 -max_len=4096
+          done

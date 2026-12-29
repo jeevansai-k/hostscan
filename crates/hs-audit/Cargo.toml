@@ -1,0 +1,20 @@
+[package]
+name = "hs-audit"
+description = "Checks the configuration of a host against declarative rules."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+hs-fsroot.workspace = true
+hs-inventory.workspace = true
+hs-types.workspace = true
+serde.workspace = true
+toml.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

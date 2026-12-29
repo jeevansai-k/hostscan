@@ -1,0 +1,20 @@
+[package]
+name = "hs-sandbox"
+description = "Runs the parsers without privileges, and lends them listed files."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+hs-fsroot.workspace = true
+landlock.workspace = true
+libc.workspace = true
+rustix.workspace = true
+seccompiler.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

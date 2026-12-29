@@ -1,0 +1,34 @@
+[Unit]
+Description=Look for known vulnerabilities on this machine
+Documentation=file:///usr/share/doc/hostscan/README.md
+# Scan with the old data if there is no new data.
+Wants=hostscan-update.service
+After=hostscan-update.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hostscan scan --db /var/lib/hostscan --format json --output /var/log/hostscan/report.json
+# 1: found something. 3: found nothing, but could not check everything.
+SuccessExitStatus=1 3
+LogsDirectory=hostscan
+# The report lists the weaknesses of this machine.
+LogsDirectoryMode=0700
+Nice=10
+IOSchedulingClass=idle
+
+# Runs as root, to see the programs of all users. The program gives this up
+# before it reads anything, except in a small helper. It has no network code.
+# RestrictSUIDSGID= is left out on purpose: it blocks openat2(), which keeps the
+# program from being led to other files.
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_SETGID CAP_SETUID CAP_SYS_PTRACE
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+SystemCallArchitectures=native

@@ -1,0 +1,444 @@
+# Built-in rules. All texts are original. `revision` rises when a rule changes its
+# meaning. An `id` is never reused.
+
+schema = 1
+
+[[rule]]
+id = "ssh-root-login"
+revision = 1
+title = "SSH does not let root log in with a password"
+severity = "high"
+platforms = ["debian", "ubuntu", "red hat", "rocky linux", "almalinux", "alpine"]
+rationale = "Guessing one password would give full control in a single step."
+remediation = "Set 'PermitRootLogin no' in /etc/ssh/sshd_config, then reload the SSH server."
+
+[rule.probe]
+type = "sshd_option"
+key = "PermitRootLogin"
+default = "prohibit-password"
+
+[rule.expect]
+op = "one_of"
+values = ["no", "prohibit-password", "without-password", "forced-commands-only"]
+
+[[rule]]
+id = "ssh-empty-passwords"
+revision = 1
+title = "SSH rejects accounts without a password"
+severity = "critical"
+platforms = ["debian", "ubuntu", "red hat", "rocky linux", "almalinux", "alpine"]
+rationale = "Anyone who knows the user name could log in."
+remediation = "Set 'PermitEmptyPasswords no' in /etc/ssh/sshd_config, then reload the SSH server."
+
+[rule.probe]
+type = "sshd_option"
+key = "PermitEmptyPasswords"
+default = "no"
+
+[rule.expect]
+op = "one_of"
+values = ["no"]
+
+[[rule]]
+id = "ssh-password-login"
+revision = 1
+title = "SSH accepts keys only, not passwords"
+severity = "medium"
+platforms = ["debian", "ubuntu", "red hat", "rocky linux", "almalinux", "alpine"]
+rationale = "Passwords can be guessed or reused from leaks. Keys cannot."
+remediation = "Make sure that key login works. Then set 'PasswordAuthentication no' in /etc/ssh/sshd_config and reload the SSH server."
+
+[rule.probe]
+type = "sshd_option"
+key = "PasswordAuthentication"
+default = "yes"
+
+[rule.expect]
+op = "one_of"
+values = ["no"]
+
+[[rule]]
+id = "ssh-host-based-login"
+revision = 1
+title = "SSH does not trust other machines to vouch for users"
+severity = "medium"
+platforms = ["debian", "ubuntu", "red hat", "rocky linux", "almalinux", "alpine"]
+rationale = "An attacker who controls a trusted machine could log in as anyone."
+remediation = "Set 'HostbasedAuthentication no' in /etc/ssh/sshd_config, then reload the SSH server."
+
+[rule.probe]
+type = "sshd_option"
+key = "HostbasedAuthentication"
+default = "no"
+
+[rule.expect]
+op = "one_of"
+values = ["no"]
+
+[[rule]]
+id = "ssh-user-environment"
+revision = 1
+title = "SSH users cannot set environment variables for their login"
+severity = "medium"
+platforms = ["debian", "ubuntu", "red hat", "rocky linux", "almalinux", "alpine"]
+rationale = "Variables such as LD_PRELOAD can get around restrictions on what a user may run."
+remediation = "Set 'PermitUserEnvironment no' in /etc/ssh/sshd_config, then reload the SSH server."
+
+[rule.probe]
+type = "sshd_option"
+key = "PermitUserEnvironment"
+default = "no"
+
+[rule.expect]
+op = "one_of"
+values = ["no"]
+
+[[rule]]
+id = "ssh-auth-attempts"
+revision = 1
+title = "SSH limits login attempts per connection"
+severity = "low"
+platforms = ["debian", "ubuntu", "red hat", "rocky linux", "almalinux", "alpine"]
+rationale = "A low limit slows down password guessing."
+remediation = "Set 'MaxAuthTries 6' in /etc/ssh/sshd_config, then reload the SSH server."
+
+[rule.probe]
+type = "sshd_option"
+key = "MaxAuthTries"
+default = "6"
+
+[rule.expect]
+op = "at_most"
+value = 6
+
+[[rule]]
+id = "kernel-pointer-hiding"
+revision = 1
+title = "Kernel addresses are hidden from ordinary users"
+severity = "medium"
+platforms = ["*"]
+rationale = "Leaked addresses make attacks on the kernel easier."
+remediation = "Set 'kernel.kptr_restrict = 1' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "kernel.kptr_restrict"
+
+[rule.expect]
+op = "at_least"
+value = 1
+
+[[rule]]
+id = "kernel-log-access"
+revision = 1
+title = "Only root can read the kernel log"
+severity = "low"
+platforms = ["*"]
+rationale = "The log can contain addresses and hardware details that help an attacker."
+remediation = "Set 'kernel.dmesg_restrict = 1' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "kernel.dmesg_restrict"
+
+[rule.expect]
+op = "at_least"
+value = 1
+
+[[rule]]
+id = "kernel-address-randomisation"
+revision = 1
+title = "Programs are loaded at random addresses"
+severity = "high"
+platforms = ["*"]
+rationale = "Without this, memory errors in any program are much easier to exploit."
+remediation = "Set 'kernel.randomize_va_space = 2' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "kernel.randomize_va_space"
+
+[rule.expect]
+op = "at_least"
+value = 2
+
+[[rule]]
+id = "kernel-process-tracing"
+revision = 1
+title = "Programs cannot read the memory of unrelated programs"
+severity = "medium"
+platforms = ["*"]
+rationale = "One compromised program could take passwords and keys from others of the same user."
+remediation = "Set 'kernel.yama.ptrace_scope = 1' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "kernel.yama.ptrace_scope"
+
+[rule.expect]
+op = "at_least"
+value = 1
+
+[[rule]]
+id = "kernel-unprivileged-bpf"
+revision = 1
+title = "Ordinary users cannot load BPF programs"
+severity = "medium"
+platforms = ["*"]
+rationale = "Errors in the kernel's BPF checker have repeatedly allowed users to become root."
+remediation = "Set 'kernel.unprivileged_bpf_disabled = 1' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "kernel.unprivileged_bpf_disabled"
+
+[rule.expect]
+op = "at_least"
+value = 1
+
+[[rule]]
+id = "fs-protected-hardlinks"
+revision = 1
+title = "Users cannot create hard links to files they do not own"
+severity = "medium"
+platforms = ["*"]
+rationale = "Such links trick privileged programs into changing the wrong file."
+remediation = "Set 'fs.protected_hardlinks = 1' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "fs.protected_hardlinks"
+
+[rule.expect]
+op = "at_least"
+value = 1
+
+[[rule]]
+id = "fs-protected-symlinks"
+revision = 1
+title = "Links in shared folders such as /tmp are not followed blindly"
+severity = "medium"
+platforms = ["*"]
+rationale = "Planted links trick privileged programs into changing the wrong file."
+remediation = "Set 'fs.protected_symlinks = 1' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "fs.protected_symlinks"
+
+[rule.expect]
+op = "at_least"
+value = 1
+
+[[rule]]
+id = "fs-suid-core-dumps"
+revision = 1
+title = "Privileged programs do not write readable crash dumps"
+severity = "medium"
+platforms = ["*"]
+rationale = "A dump can contain passwords or keys from the memory of the program."
+remediation = "Set 'fs.suid_dumpable = 0' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "fs.suid_dumpable"
+
+[rule.expect]
+op = "one_of"
+values = ["0", "2"]
+
+[[rule]]
+id = "net-icmp-redirects"
+revision = 1
+title = "Other machines cannot change this machine's routes"
+severity = "medium"
+platforms = ["*"]
+rationale = "Forged redirect messages could send traffic through an attacker."
+remediation = "Set 'net.ipv4.conf.all.accept_redirects = 0' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "net.ipv4.conf.all.accept_redirects"
+
+[rule.expect]
+op = "at_most"
+value = 0
+
+[[rule]]
+id = "net-syn-cookies"
+revision = 1
+title = "The machine withstands floods of half-open connections"
+severity = "low"
+platforms = ["*"]
+rationale = "Without this, a cheap attack can block all new connections."
+remediation = "Set 'net.ipv4.tcp_syncookies = 1' in a file in /etc/sysctl.d, then run 'sysctl --system'."
+
+[rule.probe]
+type = "sysctl"
+key = "net.ipv4.tcp_syncookies"
+
+[rule.expect]
+op = "at_least"
+value = 1
+
+[[rule]]
+id = "file-shadow"
+revision = 1
+title = "Password hashes are readable by root only"
+severity = "high"
+platforms = ["*"]
+rationale = "Anyone who can read the hashes can try to crack them."
+remediation = "Run 'chown root /etc/shadow' and 'chmod 0640 /etc/shadow'."
+
+[rule.probe]
+type = "file_mode"
+path = "/etc/shadow"
+owner = 0
+
+[rule.expect]
+op = "mode_within"
+mode = "0640"
+
+[[rule]]
+id = "file-passwd"
+revision = 1
+title = "Only root can change the list of users"
+severity = "critical"
+platforms = ["*"]
+rationale = "Whoever can change this file can become root."
+remediation = "Run 'chown root /etc/passwd' and 'chmod 0644 /etc/passwd'."
+
+[rule.probe]
+type = "file_mode"
+path = "/etc/passwd"
+owner = 0
+
+[rule.expect]
+op = "mode_within"
+mode = "0644"
+
+[[rule]]
+id = "file-sudoers"
+revision = 1
+title = "Only root can change who may use sudo"
+severity = "critical"
+platforms = ["*"]
+rationale = "Whoever can change this file can become root."
+remediation = "Run 'chown root /etc/sudoers' and 'chmod 0440 /etc/sudoers'."
+
+[rule.probe]
+type = "file_mode"
+path = "/etc/sudoers"
+owner = 0
+
+[rule.expect]
+op = "mode_within"
+mode = "0440"
+
+[[rule]]
+id = "file-sshd-config"
+revision = 1
+title = "Only root can change the SSH server configuration"
+severity = "high"
+platforms = ["*"]
+rationale = "Whoever can change this file can open the machine to others."
+remediation = "Run 'chown root /etc/ssh/sshd_config' and 'chmod 0644 /etc/ssh/sshd_config'."
+
+[rule.probe]
+type = "file_mode"
+path = "/etc/ssh/sshd_config"
+owner = 0
+
+[rule.expect]
+op = "mode_within"
+mode = "0644"
+
+[[rule]]
+id = "mount-shared-memory"
+revision = 1
+title = "Programs in shared memory cannot gain privileges"
+severity = "low"
+platforms = ["*"]
+rationale = "Every user can write to /dev/shm, so it should hold neither devices nor set-user-ID programs."
+remediation = "Add the options nosuid and nodev for /dev/shm in /etc/fstab, then run 'mount -o remount /dev/shm'."
+
+[rule.probe]
+type = "mount_option"
+path = "/dev/shm"
+
+[rule.expect]
+op = "contains"
+values = ["nosuid", "nodev"]
+
+[[rule]]
+id = "boot-cpu-mitigations"
+revision = 1
+title = "Protections against processor flaws are not switched off"
+severity = "high"
+platforms = ["*"]
+rationale = "Without them, programs can read memory of other programs and of the kernel."
+remediation = "Remove 'mitigations=off' from GRUB_CMDLINE_LINUX in /etc/default/grub, run 'update-grub', then restart."
+
+[rule.probe]
+type = "kernel_cmdline"
+key = "mitigations"
+
+[rule.expect]
+op = "none_of"
+values = ["off"]
+
+[[rule]]
+id = "net-exposed-databases"
+revision = 1
+title = "Databases and Docker do not accept connections from other machines"
+severity = "high"
+platforms = ["*"]
+rationale = "These services often need no password, because they expect local users only."
+remediation = "Bind the service to 127.0.0.1 in its configuration, or block the port in the firewall."
+
+[rule.probe]
+type = "listening_socket"
+ports = [2375, 3306, 5432, 6379, 9200, 11211, 27017]
+
+[rule.expect]
+op = "empty"
+
+[[rule]]
+id = "suid-unowned"
+revision = 1
+title = "Every program that runs as its owner belongs to a package"
+severity = "high"
+platforms = ["debian", "ubuntu", "red hat", "rocky linux", "almalinux", "alpine"]
+rationale = "A set-user-ID file that no package installed gets no updates, and may be a backdoor."
+remediation = "Find out where the file came from. Then delete it, or run 'chmod u-s' on it."
+
+[rule.probe]
+type = "suid_unowned"
+exclude_paths = [
+    "/snap",
+    "/var/lib/containerd",
+    "/var/lib/containers",
+    "/var/lib/docker",
+    "/var/lib/flatpak",
+    "/var/lib/lxc",
+    "/var/lib/lxd",
+    "/var/lib/machines",
+]
+
+[rule.expect]
+op = "empty"
+
+[[rule]]
+id = "sudo-without-password"
+revision = 1
+title = "Nobody can run everything as root without a password"
+severity = "medium"
+platforms = ["debian", "ubuntu", "red hat", "rocky linux", "almalinux", "alpine"]
+rationale = "Any program that runs as this user can take over the machine unnoticed."
+remediation = "Remove NOPASSWD from the line, using 'visudo'. Name single commands instead of ALL if a script needs them."
+
+[rule.probe]
+type = "sudo_nopasswd_all"
+
+[rule.expect]
+op = "empty"

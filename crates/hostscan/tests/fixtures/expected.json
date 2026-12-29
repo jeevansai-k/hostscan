@@ -1,0 +1,126 @@
+{
+  "format": 1,
+  "os": {
+    "name": "Debian GNU/Linux 12 (bookworm)",
+    "ecosystem": "Debian:12",
+    "codename": "bookworm"
+  },
+  "kernel": null,
+  "database": {
+    "source": "Debian",
+    "age_days": 0,
+    "epss": "e",
+    "kev": "k"
+  },
+  "installed_packages": 5,
+  "assessed_packages": 5,
+  "findings": [
+    {
+      "id": "CVE-2010-4756",
+      "advisories": [
+        "DEBIAN-CVE-2010-4756"
+      ],
+      "source_package": "glibc",
+      "version": "2.36-9+deb12u4",
+      "binaries": [
+        "libc-bin",
+        "libc6"
+      ],
+      "status": {
+        "state": "affected_no_fix"
+      },
+      "severity": {
+        "vendor": "unimportant",
+        "cvss_vector": null
+      },
+      "rating": "negligible",
+      "confidence": "medium",
+      "reasons": [
+        "the package origin is inferred, not confirmed"
+      ],
+      "priority": {
+        "tier": "act_now",
+        "reasons": [
+          "known to be exploited (CISA KEV, since 2024-01-31)"
+        ],
+        "epss": null,
+        "kev_added": "2024-01-31",
+        "exposed_on": []
+      },
+      "suppressed_by": null
+    },
+    {
+      "id": "CVE-2023-5363",
+      "advisories": [
+        "DEBIAN-CVE-2023-5363",
+        "DSA-5532-1"
+      ],
+      "source_package": "openssl",
+      "version": "3.0.11-1~deb12u1",
+      "binaries": [
+        "libssl3"
+      ],
+      "status": {
+        "state": "affected",
+        "fixed_in": "3.0.11-1~deb12u2",
+        "channel": "standard"
+      },
+      "severity": {
+        "vendor": "not yet assigned",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+      },
+      "rating": "high",
+      "confidence": "medium",
+      "reasons": [
+        "the package origin is inferred, not confirmed"
+      ],
+      "priority": {
+        "tier": "high",
+        "reasons": [
+          "50% chance of exploitation within 30 days (EPSS)"
+        ],
+        "epss": 0.5,
+        "kev_added": null,
+        "exposed_on": []
+      },
+      "suppressed_by": null
+    },
+    {
+      "id": "CVE-2023-45853",
+      "advisories": [
+        "DEBIAN-CVE-2023-45853"
+      ],
+      "source_package": "zlib",
+      "version": "1:1.2.13.dfsg-1",
+      "binaries": [
+        "zlib1g"
+      ],
+      "status": {
+        "state": "affected_no_fix"
+      },
+      "severity": {
+        "vendor": "not yet assigned",
+        "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+      },
+      "rating": "critical",
+      "confidence": "medium",
+      "reasons": [
+        "the package origin is inferred, not confirmed"
+      ],
+      "priority": {
+        "tier": "low",
+        "reasons": [
+          "no fix exists yet"
+        ],
+        "epss": 0.01,
+        "kev_added": null,
+        "exposed_on": []
+      },
+      "suppressed_by": null
+    }
+  ],
+  "gaps": [],
+  "notes": [
+    "This is not the live system, so it is not known which programs accept connections."
+  ]
+}

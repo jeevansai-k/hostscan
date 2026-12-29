@@ -1,0 +1,30 @@
+[package]
+name = "hostscan"
+description = "Scans a Linux host for known vulnerabilities and unsafe settings, offline."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+clap.workspace = true
+hs-audit.workspace = true
+hs-fsroot.workspace = true
+hs-inventory.workspace = true
+hs-kernel.workspace = true
+hs-match.workspace = true
+hs-policy.workspace = true
+hs-report.workspace = true
+hs-sandbox.workspace = true
+hs-types.workspace = true
+hs-vulndb.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+hs-feeds.workspace = true
+serde_json.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

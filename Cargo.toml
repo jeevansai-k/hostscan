@@ -1,0 +1,59 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.2"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace.dependencies]
+hs-audit = { path = "crates/hs-audit" }
+hs-feeds = { path = "crates/hs-feeds" }
+hs-fsroot = { path = "crates/hs-fsroot" }
+hs-inventory = { path = "crates/hs-inventory" }
+hs-kernel = { path = "crates/hs-kernel" }
+hs-match = { path = "crates/hs-match" }
+hs-policy = { path = "crates/hs-policy" }
+hs-report = { path = "crates/hs-report" }
+hs-sandbox = { path = "crates/hs-sandbox" }
+hs-types = { path = "crates/hs-types" }
+hs-vercmp = { path = "crates/hs-vercmp" }
+hs-vulndb = { path = "crates/hs-vulndb" }
+
+clap = { version = "4.6", features = ["derive", "env"] }
+cvss = "3"
+flate2 = "1"
+landlock = "0.4"
+libc = "0.2"
+minisign = "0.11"
+minisign-verify = "0.3"
+proptest = "1.12"
+rusqlite = { version = "0.44", features = ["bundled", "fallible_uint", "limits", "serialize"] }
+rustix = { version = "1.1", features = ["fs", "net", "process", "thread"] }
+serde = { version = "1", features = ["derive"] }
+seccompiler = "0.5"
+sha2 = "0.11"
+serde_json = "1"
+tar = { version = "0.4", default-features = false }
+tempfile = "3"
+toml = { version = "1", default-features = false, features = ["parse", "serde", "std"] }
+ureq = "3.6"
+zstd = { version = "0.14", default-features = false }
+zip = { version = "9.10", default-features = false, features = ["deflate"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+# These crates handle attacker-controlled text, so code that can panic is not allowed.
+[workspace.lints.clippy]
+expect_used = "warn"
+indexing_slicing = "warn"
+panic = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+overflow-checks = true

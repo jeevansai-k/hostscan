@@ -1,0 +1,42 @@
+[Unit]
+Description=Download security advisories for hostscan
+Documentation=file:///usr/share/doc/hostscan/README.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/hostscan-db --db /var/lib/hostscan update
+User=hostscan
+StateDirectory=hostscan
+StateDirectoryMode=0755
+UMask=0022
+TimeoutStartSec=2h
+Nice=10
+IOSchedulingClass=idle
+
+# This is the only part with network access. It can write to its own folder and
+# nowhere else.
+CapabilityBoundingSet=
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProcSubset=pid
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectProc=invisible
+ProtectSystem=strict
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged

@@ -1,0 +1,65 @@
+# Makes the package with the desktop app. It holds the command-line programs
+# too, so that one file is enough. See build-desktop.sh.
+name: hostscan-desktop
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+section: admin
+priority: optional
+# Fill in both before publishing.
+maintainer: hostscan maintainers <root@localhost>
+license: Undecided
+description: |
+  Finds known vulnerabilities and unsafe settings on this computer.
+  Desktop app and command-line programs. Compares installed packages and the
+  running kernel with the advisories of the distribution, without sending
+  anything anywhere.
+provides: [hostscan]
+conflicts: [hostscan]
+replaces: [hostscan]
+depends:
+  # Without it, desktops do not look into the folder with our icons.
+  - hicolor-icon-theme
+  # The app loads these when it starts.
+  - libc6 (>= 2.35)
+  - libegl1
+  - libgl1
+  - libwayland-client0
+  - libwayland-egl1
+  - libx11-6
+  - libx11-xcb1
+  - libxcursor1
+  - libxi6
+  - libxkbcommon0
+  - libxkbcommon-x11-0
+recommends:
+  - pkexec
+  - xdg-utils
+scripts:
+  postinstall: packaging/postinstall.sh
+  preremove: packaging/preremove.sh
+contents:
+  - { dst: /usr/share/hostscan, type: dir }
+  - { dst: /usr/share/doc/hostscan, type: dir }
+  - { dst: /usr/share/doc/hostscan/docs, type: dir }
+  - { src: target/desktop/hostscan-gui, dst: /usr/bin/hostscan-gui, file_info: { mode: 0755 } }
+  - { src: target/static/hostscan, dst: /usr/bin/hostscan, file_info: { mode: 0755 } }
+  - { src: target/static/hostscan-db, dst: /usr/bin/hostscan-db, file_info: { mode: 0755 } }
+  - { src: target/static/kernel.db, dst: /usr/share/hostscan/kernel.db, file_info: { mode: 0644 } }
+  - { src: packaging/desktop/hostscan.desktop, dst: /usr/share/applications/hostscan.desktop, file_info: { mode: 0644 } }
+  - { src: packaging/desktop/hostscan.svg, dst: /usr/share/icons/hicolor/scalable/apps/hostscan.svg, file_info: { mode: 0644 } }
+  - { src: target/desktop/hostscan-16.png, dst: /usr/share/icons/hicolor/16x16/apps/hostscan.png, file_info: { mode: 0644 } }
+  - { src: target/desktop/hostscan-24.png, dst: /usr/share/icons/hicolor/24x24/apps/hostscan.png, file_info: { mode: 0644 } }
+  - { src: target/desktop/hostscan-32.png, dst: /usr/share/icons/hicolor/32x32/apps/hostscan.png, file_info: { mode: 0644 } }
+  - { src: target/desktop/hostscan-48.png, dst: /usr/share/icons/hicolor/48x48/apps/hostscan.png, file_info: { mode: 0644 } }
+  - { src: target/desktop/hostscan-64.png, dst: /usr/share/icons/hicolor/64x64/apps/hostscan.png, file_info: { mode: 0644 } }
+  - { src: target/desktop/hostscan-128.png, dst: /usr/share/icons/hicolor/128x128/apps/hostscan.png, file_info: { mode: 0644 } }
+  - { src: target/desktop/hostscan-256.png, dst: /usr/share/icons/hicolor/256x256/apps/hostscan.png, file_info: { mode: 0644 } }
+  - { src: packaging/desktop/hostscan.policy, dst: /usr/share/polkit-1/actions/hostscan.policy, file_info: { mode: 0644 } }
+  - { src: README.md, dst: /usr/share/doc/hostscan/README.md, file_info: { mode: 0644 } }
+  - { src: docs/*.md, dst: /usr/share/doc/hostscan/docs, file_info: { mode: 0644 } }
+  - { src: crates/hostscan-gui/assets/Geist-OFL.txt, dst: /usr/share/doc/hostscan/Geist-OFL.txt, file_info: { mode: 0644 } }
+  - { src: packaging/systemd/hostscan.service, dst: /usr/lib/systemd/system/hostscan.service, file_info: { mode: 0644 } }
+  - { src: packaging/systemd/hostscan-update.service, dst: /usr/lib/systemd/system/hostscan-update.service, file_info: { mode: 0644 } }
+  - { src: packaging/systemd/hostscan.timer, dst: /usr/lib/systemd/system/hostscan.timer, file_info: { mode: 0644 } }
+  - { src: packaging/systemd/hostscan.sysusers, dst: /usr/lib/sysusers.d/hostscan.conf, file_info: { mode: 0644 } }

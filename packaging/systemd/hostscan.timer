@@ -1,0 +1,11 @@
+[Unit]
+Description=Look for known vulnerabilities every day
+
+[Timer]
+OnCalendar=daily
+# Not all machines at the same moment.
+RandomizedDelaySec=2h
+Persistent=yes
+
+[Install]
+WantedBy=timers.target

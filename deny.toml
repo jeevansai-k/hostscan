@@ -1,0 +1,47 @@
+# Dependency policy, checked by `cargo deny check`.
+
+[graph]
+all-features = true
+# Only the systems we build for.
+targets = [
+    "aarch64-unknown-linux-gnu",
+    "aarch64-unknown-linux-musl",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-unknown-linux-musl",
+]
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+# All permissive. The last five are only used by hostscan-db, for TLS and zstd.
+allow = [
+    "Apache-2.0",
+    "MIT",
+    "Unicode-3.0",
+    "Zlib",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT-0",
+]
+private = { ignore = true }
+# Test-only dependencies are not licence-checked, so entries can be unused.
+unused-allowed-license = "allow"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+deny = [
+    { crate = "serde_yaml", reason = "deprecated; rules use TOML" },
+    { crate = "openssl-sys", reason = "C library that complicates static builds; use rustls" },
+    { crate = "native-tls", reason = "links the system TLS library; use rustls" },
+    { crate = "librpm-sys", reason = "C parser for untrusted input" },
+    { crate = "tokio", reason = "nothing here needs an async runtime" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

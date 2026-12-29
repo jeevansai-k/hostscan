@@ -1,0 +1,5 @@
+# SQLite has parts that hostscan never uses, but that a hostile database could
+# start: a table in a file can name the module that reads it. Flaws in the
+# full-text search are found often, so these parts are left out.
+[env]
+LIBSQLITE3_FLAGS = { value = "-USQLITE_ENABLE_FTS3 -USQLITE_ENABLE_FTS3_PARENTHESIS -USQLITE_ENABLE_FTS5 -USQLITE_ENABLE_RTREE -USQLITE_ENABLE_DBSTAT_VTAB -USQLITE_ENABLE_LOAD_EXTENSION -DSQLITE_OMIT_LOAD_EXTENSION", force = true }
