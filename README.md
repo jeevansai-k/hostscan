@@ -46,31 +46,45 @@ A real result: Ubuntu 24.04 as first released, 495 packages, no updates. In the 
 
 ## Let the cat in
 
-There is no finished download yet. With Rust 1.100 or later:
+Pick your box on the [releases page](https://github.com/jeevansai-k/hostscan/releases/latest). All of them are for x86-64.
+
+| Your system | File |
+|---|---|
+| Desktop with Ubuntu 22.04 or later, Debian 12 or later, Pop!_OS | `hostscan-desktop_0.1.2_amd64.deb` |
+| Any other desktop with glibc 2.35 or later | `hostscan-0.1.2-x86_64.AppImage` |
+| Debian or Ubuntu server | `hostscan_0.1.2_amd64.deb` |
+| RHEL, Rocky Linux, AlmaLinux | `hostscan-0.1.2-1.x86_64.rpm` |
+| Alpine | `hostscan_0.1.2_x86_64.apk` |
+
+The first two have the app and the commands, the others the commands only. In the folder of the download:
 
 ```bash
-git clone https://github.com/jeevansai-k/hostscan.git
-cd hostscan
-cargo build --release
+sudo apt install ./hostscan-desktop_0.1.2_amd64.deb
 ```
 
 Download the security data for this system. The first time, Ubuntu needs about 1 GB, Red Hat, Rocky and AlmaLinux about 500 MB, Debian about 100 MB. Later runs fetch only what changed.
 
 ```bash
-target/release/hostscan-db update
+hostscan-db update
 ```
 
 Open the window, or stay in the terminal:
 
 ```bash
-target/release/hostscan-gui
+hostscan-gui
 ```
 
 ```bash
-target/release/hostscan scan
+hostscan scan
 ```
 
-The scripts in [`packaging`](packaging) make a `.deb` and an AppImage of [the app](docs/desktop.md), and a `.deb`, `.rpm` and `.apk` of [the command-line programs](docs/release.md).
+In the app, a button downloads the data. To build hostscan from source, with Rust 1.100 or later:
+
+```bash
+git clone https://github.com/jeevansai-k/hostscan.git && cd hostscan && cargo build --release
+```
+
+The programs are then in `target/release`. The scripts in [`packaging`](packaging) make the packages of [the app](docs/desktop.md) and [the commands](docs/release.md).
 
 ## In a terminal
 
@@ -130,6 +144,6 @@ cargo test --workspace -- --include-ignored
 
 ## Status
 
-Version 0.1.2. It works, and nothing has been released yet. `hostscan` is a working title. No licence has been chosen, so please ask before you use parts of the code elsewhere. The typeface is [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License.
+Version 0.1.2. An early release. What was tested, and what was not, is written down for [the app](docs/desktop.md#tested), [the packages](docs/phase-5.md) and [under stress](docs/stress-test.md). `hostscan` is a working title. No licence has been chosen, so please ask before you use parts of the code elsewhere. The typeface is [Geist](https://github.com/vercel/geist-font), under the SIL Open Font License.
 
 <p align="center"><br><img src="design/logo/final/app-icon.svg" width="72" alt=""><br><b>Every box needs a cat.</b></p>

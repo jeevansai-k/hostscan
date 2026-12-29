@@ -4,13 +4,15 @@
 
 ## Install
 
+From the [releases page](https://github.com/jeevansai-k/hostscan/releases):
+
 | File | For |
 |---|---|
 | `hostscan-desktop_0.1.2_amd64.deb` | Ubuntu 22.04 and later, Debian 12 and later, and systems based on them. Replaces the package `hostscan` and includes its programs |
 | `hostscan-0.1.2-x86_64.AppImage` | Any distribution with glibc 2.35 or later. Needs no installation |
 
 ```bash
-sudo apt install ./target/packages/hostscan-desktop_0.1.2_amd64.deb
+sudo apt install ./hostscan-desktop_0.1.2_amd64.deb
 ```
 
 **Icon.** Desktops take the icon of a window from the app menu. The package installs an entry there. The AppImage adds one for you when it starts: `~/.local/share/applications/hostscan.desktop`, and icons in `~/.local/share/icons/hicolor`. The entry follows the file if you move it, disappears from the menu if you delete the file, and is removed when the app starts and the package is installed. An entry that you made yourself stays as it is.

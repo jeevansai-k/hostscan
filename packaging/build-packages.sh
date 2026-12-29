@@ -14,6 +14,7 @@ esac
 for file in hostscan hostscan-db kernel.db; do
     [ -f "target/static/$file" ] || { echo "target/static/$file is missing" >&2; exit 1; }
 done
+python3 packaging/notices.py
 rm -rf target/packages
 mkdir -p target/packages
 for kind in deb rpm apk; do

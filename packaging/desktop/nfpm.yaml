@@ -6,8 +6,8 @@ platform: linux
 version: ${VERSION}
 section: admin
 priority: optional
-# Fill in both before publishing.
-maintainer: hostscan maintainers <root@localhost>
+maintainer: Jeevansai <55200007+jeevansai-k@users.noreply.github.com>
+homepage: https://github.com/jeevansai-k/hostscan
 license: Undecided
 description: |
   Finds known vulnerabilities and unsafe settings on this computer.
@@ -58,6 +58,7 @@ contents:
   - { src: packaging/desktop/hostscan.policy, dst: /usr/share/polkit-1/actions/hostscan.policy, file_info: { mode: 0644 } }
   - { src: README.md, dst: /usr/share/doc/hostscan/README.md, file_info: { mode: 0644 } }
   - { src: docs/*.md, dst: /usr/share/doc/hostscan/docs, file_info: { mode: 0644 } }
+  - { src: target/notices.txt, dst: /usr/share/doc/hostscan/notices.txt, file_info: { mode: 0644 } }
   - { src: crates/hostscan-gui/assets/Geist-OFL.txt, dst: /usr/share/doc/hostscan/Geist-OFL.txt, file_info: { mode: 0644 } }
   - { src: packaging/systemd/hostscan.service, dst: /usr/lib/systemd/system/hostscan.service, file_info: { mode: 0644 } }
   - { src: packaging/systemd/hostscan-update.service, dst: /usr/lib/systemd/system/hostscan-update.service, file_info: { mode: 0644 } }

@@ -5,8 +5,8 @@ set -eu
 cd "$(dirname "$0")/.."
 VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 [ "$(uname -m)" = x86_64 ] || { echo "only x86-64 is supported" >&2; exit 1; }
-for file in hostscan hostscan-db kernel.db; do
-    [ -f "target/static/$file" ] || { echo "target/static/$file is missing" >&2; exit 1; }
+for file in static/hostscan static/hostscan-db static/kernel.db notices.txt; do
+    [ -f "target/$file" ] || { echo "target/$file is missing" >&2; exit 1; }
 done
 mkdir -p target/desktop target/desktop-cache target/packages
 docker build -q -t hostscan-desktop-build packaging/desktop >/dev/null

@@ -12,7 +12,13 @@ packaging/build-packages.sh
 
 These need Docker, and `target/static/kernel.db` ([how to make it](phase-4.md#the-data)). The result is a `.deb`, `.rpm` and `.apk` in `target/packages`, with checksums. The [desktop app](desktop.md) has its own packages. The programs are static, so one build runs everywhere. Only x86-64 was built and tested.
 
-Before publishing, set `maintainer` and `license` in `packaging/nfpm.yaml`. The packages are not signed.
+Finished packages are on the [releases page](https://github.com/jeevansai-k/hostscan/releases). They are not signed. To check that a download is complete, put `SHA256SUMS` next to it:
+
+```bash
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+The packages contain `notices.txt`, the licences of the libraries and data in them. `packaging/notices.py` collects it. hostscan itself has no licence yet, so `license` in `packaging/nfpm.yaml` and `packaging/desktop/nfpm.yaml` says "Undecided".
 
 ## Daily scan
 

@@ -11,7 +11,7 @@ install -D -m 644 -t "$app/usr/share/icons/hicolor/scalable/apps" packaging/desk
 for size in 16 24 32 48 64 128 256; do
     install -D -m 644 "target/desktop/hostscan-$size.png" "$app/usr/share/icons/hicolor/${size}x$size/apps/hostscan.png"
 done
-install -D -m 644 crates/hostscan-gui/assets/Geist-OFL.txt "$app/usr/share/doc/hostscan/Geist-OFL.txt"
+install -D -m 644 -t "$app/usr/share/doc/hostscan" target/notices.txt crates/hostscan-gui/assets/Geist-OFL.txt
 cp packaging/desktop/hostscan.desktop packaging/desktop/hostscan.svg "$app/"
 cp target/desktop/hostscan-256.png "$app/.DirIcon"
 # `hostscan-x86_64.AppImage scan` runs the command-line program.
