@@ -279,7 +279,7 @@ dependencies = [
 
 [[package]]
 name = "hs-audit"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "hs-fsroot",
  "hs-inventory",
@@ -290,7 +290,7 @@ dependencies = [
 
 [[package]]
 name = "hs-feeds"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "flate2",
  "hs-kernel",
@@ -310,7 +310,7 @@ dependencies = [
 
 [[package]]
 name = "hs-fsroot"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "rustix",
 ]
@@ -332,7 +332,7 @@ dependencies = [
 
 [[package]]
 name = "hs-inventory"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "hs-fsroot",
  "hs-types",
@@ -341,14 +341,14 @@ dependencies = [
 
 [[package]]
 name = "hs-kernel"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "hs-types",
 ]
 
 [[package]]
 name = "hs-policy"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "hs-types",
  "hs-vercmp",
@@ -359,21 +359,21 @@ dependencies = [
 
 [[package]]
 name = "hs-types"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "hs-vercmp"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "hs-types",
 ]
 
 [[package]]
 name = "hs-vulndb"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "hs-kernel",
  "hs-types",
